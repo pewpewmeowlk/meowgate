@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --font-family: Outfit, system-ui, sans-serif;
+  --bg-color: #090e18;
+  --card-bg: rgba(12, 20, 32, .94);
+  --card-bg-subtle: #141f30;
+  --card-border: #34475c;
+  --card-border-hover: #93d9d4;
+  --primary-red: #9be7dd;
+  --primary-red-hover: #c1fff4;
+  --red-glow: 0 12px 28px #080e1d70;
+  --text-white: #f5f9ff;
+  --text-gray: #c0cedf;
+  --text-muted: #a6b8cd;
+  --radius-xl: 14px;
+}
+body[data-theme="cozy"], body.theme-cozy {
+  --card-bg: rgba(27, 22, 29, .95);
+  --card-bg-subtle: #231d2a;
+  --card-border: #594456;
+  --primary-red: #ffd0a7;
+  --primary-red-hover: #ffe1c8;
+  --text-gray: #ded0d9;
+  --text-muted: #bdafbf;
+}
+body .cinema-bg {
+  background: linear-gradient(90deg, #080e1a 0%, #080e1ac9 34%, #080e1a22 80%),
+    linear-gradient(0deg, #090e18 0%, #090e1800 75%),
+    url('/knight-assets/anime-desktop.webp') center / cover no-repeat;
+}
+body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg {
+  background-image: linear-gradient(90deg, #160e19 0%, #160e19bd 40%, #26152755 100%),
+    linear-gradient(0deg, #160e19 0%, transparent 75%), url('/knight-assets/anime-desktop.webp');
+}
+.ambient-glow, .ambient-vignette, .hero-card-glow, .hero-tag { display: none; }
+.header-inner { gap: 16px; }
+.header-nav { border-radius: 12px; background: #101928eb; }
+.header-nav .nav-link.active, .mobile-nav-bar .mob-link.active {
+  color: var(--primary-red); background: #9be7dd18; border-color: #9be7dd55;
+}
+.header-actions .header-yt-btn { background: #b72236; color: white; }
+.header-actions .header-yt-btn:hover { background: #d32d44; }
+.header-sponsor-link, .header-tg-link { background: #101928eb; }
+.hero-section {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 76px); align-items: end;
+  padding-block: clamp(90px, 16vw, 225px) 38px;
+}
+.hero-title {
+  max-width: 12ch; font-size: clamp(3rem, 6.2vw, 6rem);
+  line-height: .96; letter-spacing: -.055em;
+}
+.hero-desc { max-width: 45ch; color: var(--text-gray); }
+.hero-right { width: 100%; min-width: 0; }
+.single-hero-card {
+  width: 100%; max-width: none; aspect-ratio: 16 / 9; height: auto;
+  border: 1px solid #b9d7ee63; border-radius: 14px;
+  background: #101725; box-shadow: 0 16px 48px #060910a8;
+}
+.single-hero-card .hero-card-img { object-fit: contain; }
+.single-hero-card .hero-card-badge { background: #101725f0; color: #fff; }
+.location-card, .features-bar-card, .subs-container-card, .nodes-container-card,
+.bku-card, .bku-table-wrap, .bku-limit, .cinema-modal-box {
+  background: var(--card-bg); border-color: var(--card-border);
+}
+.sub-row-card, .node-item-card, .metric-box, .node-uri-input {
+  min-width: 0; background: var(--card-bg-subtle); border-color: var(--card-border);
+}
+.subs-container-card, .nodes-container-card { margin-top: clamp(36px, 7vw, 100px); }
+.section-heading { letter-spacing: -.035em; }
+.btn-primary-red, .btn-copy, .btn-node-copy { background: var(--primary-red); color: #101c25; text-shadow: none; }
+.btn-primary-red:hover, .btn-copy:hover, .btn-node-copy:hover { background: var(--primary-red-hover); color: #101c25; }
+.btn-primary-red:active, .btn-secondary-dark:active, .header-yt-btn:active { scale: .98; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--primary-red); outline-offset: 3px; }
+.bku-table-wrap { overflow-x: auto; }
+
+@media (max-width: 850px) {
+  body .cinema-bg, body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg {
+    background: linear-gradient(0deg, #090e18 15%, #090e18d6 48%, #090e1830 100%),
+      url('/knight-assets/anime-mobile.webp') center top / cover no-repeat;
+  }
+  .hero-section { grid-template-columns: minmax(0, 1fr); padding-block: clamp(120px, 26svh, 210px) 28px; align-items: start; }
+  .hero-title { font-size: clamp(2.8rem, 9.5vw, 5rem); }
+  .hero-btn-row, .sub-action-group, .node-actions-row { flex-wrap: wrap; }
+  .nodes-grid { grid-template-columns: minmax(0, 1fr); }
+  .drawer-social-link { min-height: 44px; touch-action: manipulation; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .single-hero-card, .hero-card-img, .btn-primary-red, .btn-secondary-dark, .header-yt-btn {
+    transition: none; animation: none;
+  }
+}
