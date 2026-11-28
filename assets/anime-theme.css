@@ -104,14 +104,19 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 body[data-theme="cozy"], body.theme-cozy {
   --wallpaper: url('/knight-assets/moonlit-shrine.webp');
   --wallpaper-mobile: url('/knight-assets/moonlit-shrine-mobile.webp');
-  --primary-red: #ffc0cc;
-  --primary-red-hover: #ffdae0;
-  --card-bg: #10101aed;
-  --card-bg-subtle: #1a1723;
-  --card-border: #785669;
-  --card-border-hover: #ffc0cc;
-  --frame-light: #f8b7b6;
-  --scene-wash: #101525;
+  --primary-red: #ff5360;
+  --primary-red-hover: #ff7780;
+  --card-bg: #19090dee;
+  --card-bg-subtle: #311015;
+  --card-border: #ad3442;
+  --card-border-hover: #fff;
+  --frame-light: #fff;
+  --scene-wash: #1c070b;
+  --text-white: #fff;
+  --text-gray: #fff;
+  --text-muted: #e8d8da;
+  --accent-blue: var(--primary-red);
+  --accent-purple: #fff;
 }
 body .cinema-bg, body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg {
   background: linear-gradient(90deg, #09070cb8 10%, #09070c60 63%, #09070c0d),
@@ -335,20 +340,20 @@ body:is([data-theme="cozy"], .theme-cozy) {
   }
 }
 
-/* Moonlit Shrine uses the same charcoal, rose and silver as its wallpaper. */
+/* Moonlit Shrine controls and surfaces */
 body:is([data-theme="cozy"], .theme-cozy) {
-  --shrine-border: #a85b6b;
-  --shrine-silver: #ffe1e1;
-  --shrine-surface: linear-gradient(155deg, #231b27f5, #0d0b13f7 54%, #14101af5);
-  --shrine-action: linear-gradient(180deg, #a1234a, #5f102a 48%, #260b1b);
-  --shrine-inner: inset 0 0 0 2px #180d17, inset 0 0 0 3px #ffd7d060;
+  --shrine-border: var(--card-border);
+  --shrine-white: #fff;
+  --shrine-surface: linear-gradient(155deg, #351015, #18090c 62%);
+  --shrine-action: linear-gradient(180deg, #bc2030, #7d101c);
+  --shrine-inner: inset 0 0 0 2px #19090d, inset 0 0 0 3px #ffffff35;
 }
 body:is([data-theme="cozy"], .theme-cozy) :is(
   .single-hero-card, .location-card, .features-bar-card,
   .subs-container-card, .nodes-container-card, .bku-card, .bku-table-wrap,
   .bku-limit, .sub-row-card, .node-item-card, .metric-box, .cinema-modal-box, .mobile-drawer
 ) {
-  --corner: radial-gradient(ellipse at top left, #f6a5a8 0 1px, transparent 6px);
+  --corner: radial-gradient(ellipse at top left, #fff 0 1px, transparent 6px);
   border: 1px solid var(--shrine-border);
   border-radius: 16px 8px;
   background:
@@ -362,23 +367,37 @@ body:is([data-theme="cozy"], .theme-cozy) :is(
   .drawer-nav-item.active, .proto-btn.active
 ) {
   background: var(--shrine-action);
-  border: 1px solid #fa9cae;
+  border: 1px solid var(--shrine-white);
   border-radius: 13px 6px;
-  color: #fff8fa;
-  box-shadow: var(--shrine-inner), 0 0 13px #db295d57;
+  color: var(--shrine-white);
+  box-shadow: var(--shrine-inner), 0 0 13px #ff354957;
 }
 body:is([data-theme="cozy"], .theme-cozy) :is(
-  .btn-secondary-dark, .btn-qr, .btn-node-qr, .btn-download, .btn-node-dl, .bku-btn, .drawer-social-link
+  .btn-secondary-dark, .btn-qr, .btn-node-qr, .btn-download, .btn-node-dl,
+  .bku-btn, .drawer-social-link, .drawer-nav-item:not(.active), .proto-btn:not(.active), .btn-close-modal
 ) {
   background: var(--shrine-surface);
   border: 1px solid var(--shrine-border);
   border-radius: 12px 6px;
-  color: var(--shrine-silver);
+  color: var(--shrine-white);
   box-shadow: var(--shrine-inner);
 }
 @media (hover: hover) and (pointer: fine) {
   body:is([data-theme="cozy"], .theme-cozy) :is(
     .btn-primary-red, .btn-copy, .btn-node-copy, .btn-view-nodes,
-    .btn-secondary-dark, .btn-qr, .btn-node-qr, .btn-download, .btn-node-dl
-  ):hover { border-color: var(--shrine-silver); color: #fff; }
+    .btn-secondary-dark, .btn-qr, .btn-node-qr, .btn-download, .btn-node-dl,
+    .bku-btn, .drawer-social-link, .drawer-nav-item, .proto-btn, .btn-close-modal
+  ):hover { border-color: var(--shrine-white); color: #fff; }
+}
+
+body:is([data-theme="cozy"], .theme-cozy) :is(.bku-note, .bku-sync input:focus) {
+  border-color: var(--shrine-border);
+  background: var(--card-bg-subtle);
+}
+body:is([data-theme="cozy"], .theme-cozy) :is(.bku-bar-fill, .bku-limit.is-warn .bku-bar-fill, .bku-limit.is-over .bku-bar-fill) {
+  background: linear-gradient(90deg, #bc2030, #ff5360);
+  box-shadow: none;
+}
+body:is([data-theme="cozy"], .theme-cozy) :is(.bku-limit.is-warn, .bku-limit.is-over) {
+  border-color: var(--primary-red);
 }
