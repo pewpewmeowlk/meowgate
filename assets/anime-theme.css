@@ -138,3 +138,85 @@ body .cinema-bg, body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg 
   }
   .header-inner { padding-inline: 8px; gap: 8px; }
 }
+
+/* Let the navigation take its own row before the desktop links can overflow. */
+@media (769px <= width <= 1280px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 10px;
+  }
+  .header-actions { grid-column: 2; grid-row: 1; }
+  .header-nav { grid-column: 1 / -1; justify-content: center; }
+}
+
+@media (max-width: 768px) {
+  .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .header-brand { min-width: 0; gap: 8px; }
+  .brand-icon-box { flex: 0 0 36px; }
+  .header-actions { gap: 6px; }
+  .header-actions .header-sponsor-link { display: none; }
+  .theme-toggle-btn, .hamburger-btn {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    touch-action: manipulation;
+  }
+  .mobile-nav-bar .mob-link { min-height: 44px; min-width: 0; }
+  .drawer-socials { flex-wrap: wrap; }
+}
+
+@media (max-width: 430px) {
+  .theme-toggle-btn .theme-toggle-label { display: none; }
+  .brand-tagline { display: none; }
+}
+
+/* Moonlit Shrine uses the same charcoal, rose and silver as its wallpaper. */
+body:is([data-theme="cozy"], .theme-cozy) {
+  --shrine-border: #a85b6b;
+  --shrine-silver: #ffe1e1;
+  --shrine-surface: linear-gradient(155deg, #231b27f5, #0d0b13f7 54%, #14101af5);
+  --shrine-action: linear-gradient(180deg, #a1234a, #5f102a 48%, #260b1b);
+  --shrine-inner: inset 0 0 0 2px #180d17, inset 0 0 0 3px #ffd7d060;
+}
+body:is([data-theme="cozy"], .theme-cozy) :is(
+  .header-inner, .single-hero-card, .location-card, .features-bar-card,
+  .subs-container-card, .nodes-container-card, .bku-card, .bku-table-wrap,
+  .bku-limit, .sub-row-card, .node-item-card, .metric-box, .cinema-modal-box, .mobile-drawer
+) {
+  --corner: radial-gradient(ellipse at top left, #f6a5a8 0 1px, transparent 6px);
+  border: 1px solid var(--shrine-border);
+  border-radius: 16px 8px;
+  background:
+    var(--corner) left 4px top 4px / 10px 10px no-repeat,
+    var(--corner) right 4px bottom 4px / 10px 10px no-repeat,
+    var(--shrine-surface);
+  box-shadow: var(--shrine-inner), 0 12px 30px #0b06128c;
+}
+body:is([data-theme="cozy"], .theme-cozy) :is(
+  .btn-primary-red, .btn-copy, .btn-node-copy, .btn-view-nodes,
+  .header-yt-btn, .header-nav .nav-link.active, .mobile-nav-bar .mob-link.active,
+  .drawer-nav-item.active, .proto-btn.active
+) {
+  background: var(--shrine-action);
+  border: 1px solid #fa9cae;
+  border-radius: 13px 6px;
+  color: #fff8fa;
+  box-shadow: var(--shrine-inner), 0 0 13px #db295d57;
+}
+body:is([data-theme="cozy"], .theme-cozy) :is(
+  .btn-secondary-dark, .theme-toggle-btn, .header-tg-link, .header-sponsor-link,
+  .hamburger-btn, .btn-qr, .btn-node-qr, .btn-download, .btn-node-dl, .bku-btn, .drawer-social-link
+) {
+  background: var(--shrine-surface);
+  border: 1px solid var(--shrine-border);
+  border-radius: 12px 6px;
+  color: var(--shrine-silver);
+  box-shadow: var(--shrine-inner);
+}
+@media (hover: hover) and (pointer: fine) {
+  body:is([data-theme="cozy"], .theme-cozy) :is(
+    .btn-primary-red, .btn-copy, .btn-node-copy, .btn-view-nodes, .header-yt-btn,
+    .btn-secondary-dark, .btn-qr, .btn-node-qr, .btn-download, .btn-node-dl
+  ):hover { border-color: var(--shrine-silver); color: #fff; }
+}
