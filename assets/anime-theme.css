@@ -154,10 +154,10 @@ body .cinema-bg, body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg 
 /* Navigation */
 :root {
   --nav-red: #ff4564;
-  --nav-secondary: #b98aff;
-  --nav-surface: #1c102c;
-  --nav-panel: #100919;
-  --nav-text: #e6d7fa;
+  --nav-secondary: #f06575;
+  --nav-surface: #260e19;
+  --nav-panel: #120910;
+  --nav-text: #fff0f2;
 }
 body:is([data-theme="cozy"], .theme-cozy) {
   --nav-red: #ff4c58;
