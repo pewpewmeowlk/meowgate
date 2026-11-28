@@ -148,20 +148,38 @@ body .cinema-bg, body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg 
 
 /* Navigation */
 .cinema-header {
-  padding-block: 18px 0;
+  padding-block: 36px 0;
   margin-bottom: 20px;
 }
 .header-inner {
+  --nav-edge: color-mix(in srgb, var(--primary-red) 65%, var(--card-border));
+  --nav-glow: color-mix(in srgb, var(--primary-red) 33%, transparent);
+  position: relative;
   display: grid;
   grid-template-areas: "brand nav actions";
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  border: 1px solid var(--card-border);
-  border-radius: 20px;
-  background: linear-gradient(110deg, var(--card-bg-subtle), var(--card-bg) 44%);
-  box-shadow: inset 0 1px #ffffff10, 0 12px 36px #09050b70;
+  border: 1px solid var(--nav-edge);
+  border-radius: 32px;
+  background: linear-gradient(180deg, var(--card-bg-subtle), var(--card-bg) 40%);
+  box-shadow: inset 0 0 0 3px var(--card-bg), inset 0 0 0 4px var(--nav-glow),
+    0 0 18px var(--nav-glow), 0 12px 36px #09050b70;
+}
+.header-inner::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -32px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  width: 168px;
+  height: 35px;
+  /* Show the floral crest above the artwork's printed navbar. */
+  background: url('/knight-assets/navbar-art.png') center -114px / 1200px auto no-repeat;
+  mask-image: radial-gradient(ellipse 54% 100% at 50% 68%, #000 60%, transparent 98%);
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 .header-brand {
   grid-area: brand;
@@ -190,7 +208,7 @@ body .cinema-bg, body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg 
   min-height: 44px;
   padding-inline: 10px;
   border: 1px solid transparent;
-  border-radius: 11px;
+  border-radius: 999px;
   background: transparent;
   color: var(--text-gray);
   box-shadow: none;
@@ -202,7 +220,13 @@ body .cinema-bg, body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg 
   border-color: var(--card-border);
   background: var(--card-bg-subtle);
 }
-.header-actions .header-yt-btn { color: var(--primary-red); }
+.header-actions .header-yt-btn,
+.header-actions .header-yt-btn:hover {
+  color: #fff;
+  background: linear-gradient(180deg, #8a1639, #520c24);
+  border-color: var(--nav-edge);
+  box-shadow: inset 0 0 9px var(--nav-glow), 0 0 9px var(--nav-glow);
+}
 .header-actions .sponsor-tag { display: none; }
 .header-nav {
   grid-area: nav;
@@ -211,7 +235,7 @@ body .cinema-bg, body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg 
   padding: 4px;
   max-width: 100%;
   border: 1px solid var(--card-border);
-  border-radius: 16px;
+  border-radius: 999px;
   background: var(--card-bg);
   backdrop-filter: none;
 }
@@ -221,20 +245,20 @@ body .cinema-bg, body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg 
   gap: 7px;
   padding: 8px 12px;
   border: 1px solid transparent;
-  border-radius: 11px;
+  border-radius: 999px;
   background: transparent;
 }
 .header-nav .nav-link.active {
-  background: var(--card-bg-subtle);
+  background: linear-gradient(180deg, var(--card-bg-subtle), var(--card-bg));
   color: var(--primary-red);
-  border-color: var(--card-border);
-  box-shadow: inset 0 1px #ffffff14;
+  border-color: var(--nav-edge);
+  box-shadow: inset 0 0 12px var(--nav-glow), 0 0 10px var(--nav-glow);
 }
 .header-nav .nav-link.active .nav-icon { opacity: 1; }
 .header-nav .active-indicator { display: none; }
 @media (hover: hover) and (pointer: fine) {
-  .header-nav .nav-link:hover,
-  .header-actions :is(.theme-toggle-btn, .header-sponsor-link, .header-tg-link, .header-yt-btn, .hamburger-btn):hover {
+  .header-nav .nav-link:not(.active):hover,
+  .header-actions :is(.theme-toggle-btn, .header-sponsor-link, .header-tg-link, .hamburger-btn):hover {
     background: var(--card-bg-subtle);
     color: var(--primary-red);
     border-color: var(--card-border);
@@ -249,6 +273,7 @@ body .cinema-bg, body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg 
   .header-nav .nav-link { flex: 1; }
 }
 @media (max-width: 768px) {
+  .cinema-header { padding-top: 32px; }
   .header-inner {
     grid-template-areas: "brand actions";
     grid-template-columns: minmax(0, 1fr) auto;
