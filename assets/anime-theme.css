@@ -25,7 +25,22 @@ body[data-theme="cozy"], body.theme-cozy {
   --text-muted: #bdafbf;
 }
 .ambient-glow, .ambient-vignette, .hero-card-glow, .hero-tag { display: none; }
-.header-inner { gap: 16px; }
+.header-inner { gap: 16px; flex-wrap: wrap; }
+.header-nav, .header-actions { min-width: 0; flex-wrap: wrap; }
+.header-actions { justify-content: flex-end; }
+.header-brand { min-width: 0; }
+.brand-icon-box { flex-shrink: 0; }
+.brand-info { min-width: 0; overflow-wrap: anywhere; }
+
+.nav-link, .theme-toggle-btn, .header-tg-link, .header-yt-btn,
+.header-sponsor-link .sponsor-title, .drawer-nav-item, .drawer-social-link,
+.btn-copy, .btn-qr, .btn-download, .btn-node-copy, .btn-node-qr, .btn-node-dl,
+.btn-view-nodes, .proto-btn, .bku-btn {
+  font-size: .9375rem;
+  line-height: 1.3;
+}
+.btn-primary-red, .btn-secondary-dark { font-size: 1rem; line-height: 1.3; }
+.mobile-nav-bar .mob-link { font-size: .875rem; }
 .header-nav { border-radius: 12px; background: #101928eb; }
 .header-nav .nav-link.active, .mobile-nav-bar .mob-link.active {
   color: var(--primary-red); background: #9be7dd18; border-color: #9be7dd55;
@@ -46,10 +61,18 @@ body[data-theme="cozy"], body.theme-cozy {
 .hero-right { width: 100%; min-width: 0; }
 .single-hero-card {
   width: 100%; max-width: none; aspect-ratio: 16 / 9; height: auto;
+  box-sizing: border-box;
   border: 1px solid #b9d7ee63; border-radius: 14px;
   background: #101725; box-shadow: 0 16px 48px #060910a8;
 }
-.single-hero-card .hero-card-img { object-fit: contain; }
+.single-hero-card .hero-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
 .single-hero-card .hero-card-badge { background: #101725f0; color: #fff; }
 .location-card, .features-bar-card, .subs-container-card, .nodes-container-card,
 .bku-card, .bku-table-wrap, .bku-limit, .cinema-modal-box {
@@ -140,10 +163,10 @@ body .cinema-bg, body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg 
 }
 
 /* Let the navigation take its own row before the desktop links can overflow. */
-@media (769px <= width <= 1280px) {
+@media (768px < width <= 1280px) {
   .header-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
     row-gap: 10px;
   }
   .header-actions { grid-column: 2; grid-row: 1; }
@@ -166,7 +189,7 @@ body .cinema-bg, body[data-theme="cozy"] .cinema-bg, body.theme-cozy .cinema-bg 
   .drawer-socials { flex-wrap: wrap; }
 }
 
-@media (max-width: 430px) {
+@media (max-width: 480px) {
   .theme-toggle-btn .theme-toggle-label { display: none; }
   .brand-tagline { display: none; }
 }
