@@ -1,7 +1,7 @@
 {
-  "name": "blue-knight-replit",
+  "name": "blue-knight-gate",
   "version": "1.0.0",
-  "description": "Blue Knight Gate - multi-protocol proxy and web panel (Replit edition)",
+  "description": "Blue Knight Gate - multi-protocol proxy and web panel",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
