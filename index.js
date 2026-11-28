@@ -2051,16 +2051,24 @@ class XrayEngine {
   }
 
   _probe() {
-    setTimeout(() => {
-      for (const [tag, port] of [['vless-xhttp-in', this.ports.xhttp], ['ss-ws-in', this.ports.ssWs]]) {
-        if (!port) continue;
-        const sock = net.connect(port, '127.0.0.1');
-        sock.setTimeout(3000);
-        sock.once('connect', () => { Logger.success(`xray inbound ${tag} listening on 127.0.0.1:${port}`); sock.destroy(); });
-        sock.once('error', (e) => Logger.error(`xray inbound ${tag} NOT listening on :${port} (${e.message})`));
-        sock.once('timeout', () => { Logger.error(`xray inbound ${tag} probe timeout on :${port}`); sock.destroy(); });
-      }
-    }, 2500);
+    const deadline = Date.now() + 15000;
+    const probe = (tag, port) => {
+      if (this._stopping) return;
+      const socket = net.connect(port, '127.0.0.1');
+      socket.setTimeout(2000, () => socket.destroy(new Error('connection timed out')));
+      socket.once('connect', () => {
+        Logger.success(`xray inbound ${tag} listening on 127.0.0.1:${port}`);
+        socket.destroy();
+      });
+      socket.once('error', (error) => {
+        if (this._stopping) return;
+        if (Date.now() < deadline) setTimeout(() => probe(tag, port), 500).unref();
+        else Logger.error(`xray inbound ${tag} NOT listening on :${port} (${error.message})`);
+      });
+    };
+    for (const [tag, port] of [['vless-xhttp-in', this.ports.xhttp], ['ss-ws-in', this.ports.ssWs]]) {
+      if (port) probe(tag, port);
+    }
   }
 
   stop() {
@@ -4234,6 +4242,12 @@ class TcpRouter {
       if (!destPort) {
         socket.write('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
         socket.destroy();
+        return;
+      }
+
+      // HTTPUpgrade uses a raw byte stream and cannot accept a WebSocket handshake.
+      if (label.endsWith('-HTTPUpgrade') && req.headers['sec-websocket-key'] !== undefined) {
+        socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
         return;
       }
 
